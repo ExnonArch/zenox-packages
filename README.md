@@ -6,7 +6,9 @@ Install a reviewed package with `zenox pkg install community:NAME` and inspect t
 
 ## Run your first workflow
 
-Try [137 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+Study [Zenox Guard and TradeLedger](https://github.com/ExnonArch/Zenox/tree/main/software/) to see how four reusable libraries work together. The [six runnable proofs](https://github.com/ExnonArch/Zenox/tree/main/proofs/) include an allowlisted Python bridge and a timed prime count. The [official packages](https://github.com/ExnonArch/Zenox/tree/main/packages/) stay in the distribution repository.
+
+Try [332 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
 
 ## 10-second MCP setup for Claude Desktop, Cursor or VS Code
 
