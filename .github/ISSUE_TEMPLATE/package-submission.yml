@@ -1,0 +1,15 @@
+name: Package submission
+description: Propose an independent Zenox library
+body:
+  - type: textarea
+    id: library
+    attributes:
+      label: Name, version, license and source URL
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Required capabilities, tests and expected output
+    validations:
+      required: true
