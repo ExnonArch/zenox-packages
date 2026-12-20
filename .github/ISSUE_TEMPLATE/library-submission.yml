@@ -1,5 +1,5 @@
-name: Package submission
-description: Propose an independent Zenox library
+name: Library submission
+description: Propose a Zenox library for libraries/<name>/
 body:
   - type: textarea
     id: library
