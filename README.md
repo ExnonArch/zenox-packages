@@ -49,7 +49,7 @@ Review the command, reload the client and start or approve the server. Ask it to
 
 For a receipt, add 0.10 and 0.20 exactly. In each version the check must pass before the receipt is released.
 
-| Task | Zenox 1.6.2 | Python / Node.js | C | Nim |
+| Task | Zenox 1.6.3 | Python / Node.js | C | Nim |
 | --- | --- | --- | --- | --- |
 | Limit a tool to local data | Narrow the signed vault with `@require(net=false)` | Isolate the process or configure runtime permissions | Apply an OS sandbox or broker | Restrict the host process or use a broker |
 | Keep a credential out of output | `@secret` plus a checked redactor | Use a wrapper, logging filter or static analysis | Track buffers and audit output functions | Use distinct types and output hooks |
@@ -59,7 +59,7 @@ For a receipt, add 0.10 and 0.20 exactly. In each version the check must pass be
 
 ## Parallel computing in Zenox, Mojo, Codon and CUDA
 
-| Decision | Zenox 1.6.2 | Mojo | Codon | CUDA |
+| Decision | Zenox 1.6.3 | Mojo | Codon | CUDA |
 | --- | --- | --- | --- | --- |
 | Where does work run? | CPU tiles and scoped workers on Windows, Linux, macOS and ARM64 Termux. The offline Wasm runtime schedules callbacks serially. | CPU and GPU kernels on [supported targets](https://docs.modular.com/mojo/) | [Native Python compilation](https://github.com/exaloop/codon) with parallel loops | [NVIDIA GPU kernels](https://docs.nvidia.com/cuda/cuda-programming-guide/) plus a host application |
 | Who grants access? | The signed ML-DSA-65 vault limits what each @require declaration can request. | Apply host and process permissions | Set deployment and Python permissions | Set host and device permissions |
@@ -167,9 +167,11 @@ Read immutable windows with `std.tensor.view(t, start, count)` and `std.bytes.sl
 Open the distribution repository in a dev container or build on Linux amd64 or arm64. For private downloads set `GH_TOKEN` to a read-only token with access to the distribution and pass it as a BuildKit secret. Never place credentials in a Dockerfile or a build argument. The build verifies release files against the SHA3-256 manifest in the checkout. An installer or archive for another architecture cannot substitute for the selected target.
 
 ~~~sh
-docker build --secret id=github_token,env=GH_TOKEN -t zenox:1.6.2 .
-docker run --rm zenox:1.6.2 zenox --version
-docker run --rm zenox:1.6.2 zenox run learning/08_real_world_patterns/30_proven_inventory.znx
+docker build --secret id=github_token,env=GH_TOKEN -t zenox:1.6.3 .
+docker run --rm zenox:1.6.3 zenox --version
+docker run --rm zenox:1.6.3 zenox run learning/08_real_world_patterns/30_proven_inventory.znx
 ~~~
 
 The image includes the compiled CLI, VSIX, 24 official packages, proofs, flagships, software and 362 lessons. Python interoperability requires a separate trusted Python installation. The dev container uses a non-root account. Use a writable workspace for your own projects.
+
+With Zenox 1.6.3, test both sides of invariant branches. Every compiler stage checks cached arithmetic evidence before reusing it. A cached project cannot grant a library permissions.
